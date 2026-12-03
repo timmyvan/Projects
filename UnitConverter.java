@@ -82,11 +82,4 @@ public class UnitConverter {
         return kg * 2.20462;
     }
 
-    public static double hourToMinute(double hour) {
-        return hour * 60.0;
-    }
-
-    public static double minuteToSecond(double minute) {
-        return minute * 60.0;
-    }
 }
