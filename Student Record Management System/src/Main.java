@@ -33,41 +33,50 @@ public class Main {
             System.out.print("Enter choice: ");
             choice = Integer.parseInt(sc.nextLine());
 
-            switch (choice) {
-                case 1:
-                    loadStudents();
-                    break;
+            try {
+                switch (choice) {
 
-                case 2:
-                    addStudent();
-                    break;
+                    case 1:
+                        loadStudents();
+                        break;
 
-                case 3:
-                    removeStudent();
-                    break;
+                    case 2:
+                        addStudent();
+                        break;
 
-                case 4:
-                    searchStudent();
-                    break;
+                    case 3:
+                        removeStudent();
+                        break;
 
-                case 5:
-                    service.displayAllStudents();
-                    break;
+                    case 4:
+                        searchStudent();
+                        break;
 
-                case 6:
-                    showReports();
-                    break;
+                    case 5:
+                        service.displayAllStudents();
+                        break;
 
-                case 7:
-                    saveStudents();
-                    break;
+                    case 6:
+                        showReports();
+                        break;
 
-                case 0:
-                    System.out.println("Goodbye!");
-                    break;
+                    case 7:
+                        saveStudents();
+                        break;
 
-                default:
-                    System.out.println("Invalid choice!");
+                    case 0:
+                        System.out.println("Goodbye!");
+                        break;
+
+                    default:
+                        System.out.println("Invalid choice!");
+                }
+
+            } catch (InvalidDataException | StudentNotFoundException e) {
+                System.out.println("Error: " + e.getMessage());
+
+            } catch (IOException e) {
+                System.out.println("File Error: " + e.getMessage());
             }
 
         } while (choice != 0);
