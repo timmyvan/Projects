@@ -1,7 +1,7 @@
-
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+
 
 public class Main {
 
@@ -150,20 +150,14 @@ public class Main {
     }
 
     public static void calculateResults() {
-
         for (Student s : allStudent) {
-
-            CompletableFuture.runAsync(() -> {
-
-                System.out.println("\nStudent: " + s.name);
-                System.out.println("Total: " + s.getTotalMarks());
-                System.out.println("Average: " +
-                        String.format("%.2f", s.getAverageMarks()));
-
-            }).join();
+            System.out.println("\nStudent: " + s.name);
+            System.out.println("Total: " + s.getTotalMarks());
+            System.out.println("Average: " +
+                    String.format("%.2f", s.getAverageMarks()));
         }
     }
-
+    
     public static void saveStudents() {
 
         try {
