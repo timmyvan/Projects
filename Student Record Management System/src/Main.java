@@ -12,7 +12,7 @@ public class Main {
 
     static Scanner sc = new Scanner(System.in);
 
-    static StudentService service = new StudentService();
+    static StudentService stuService = new StudentService();
     static FileService fileService = new FileService();
 
     public static void main(String[] args) throws Exception {
@@ -53,7 +53,7 @@ public class Main {
                         break;
 
                     case 5:
-                        service.displayAllStudents();
+                        stuService.displayAllStudents();
                         break;
 
                     case 6:
@@ -88,7 +88,7 @@ public class Main {
 
         List<Student> students = fileService.loadStudents();
 
-        service.setStudents(students);
+        stuService.setStudents(students);
 
     }
 
@@ -116,7 +116,7 @@ public class Main {
 
         Student student = new Student(id, name, age, marks);
 
-        service.addStudent(student);
+        stuService.addStudent(student);
 
     }
 
@@ -125,7 +125,7 @@ public class Main {
         System.out.print("Enter student ID: ");
         String id = sc.nextLine();
 
-        service.removeStudent(id);
+        stuService.removeStudent(id);
 
     }
 
@@ -134,7 +134,7 @@ public class Main {
         System.out.print("Enter student ID: ");
         String id = sc.nextLine();
 
-        Student student = service.searchStudent(id);
+        Student student = stuService.searchStudent(id);
 
         System.out.println("\nStudent Found:");
         student.displayInfo();
@@ -145,18 +145,18 @@ public class Main {
 
         System.out.println("\n===== STREAM REPORTS =====");
 
-        service.showTopStudent();
-        service.showHighMarks();
-        service.sortByMarks();
-        service.showAverageMarks();
-        service.groupByGrade();
-        service.countByGrade();
+        stuService.showTopStudent();
+        stuService.showHighMarks();
+        stuService.sortByMarks();
+        stuService.showAverageMarks();
+        stuService.groupByGrade();
+        stuService.countByGrade();
 
     }
 
     public static void saveStudents() throws IOException {
 
-        fileService.saveStudents(service.getStudents());
+        fileService.saveStudents(stuService.getStudents());
 
     }
 }
