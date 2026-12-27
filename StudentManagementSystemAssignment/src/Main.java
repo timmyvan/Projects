@@ -1,7 +1,5 @@
 import java.io.*;
 import java.util.*;
-import java.util.concurrent.CompletableFuture;
-
 
 public class Main {
 
@@ -99,9 +97,12 @@ public class Main {
     }
 
     public static void viewStudents() {
+        if (allStudent == null || allStudent.isEmpty()) {
+            System.err.println("Error: No students found in the file.");
+            return;
+        }
 
         System.out.println("==== All Students ====");
-
         for (Student s : allStudent) {
             System.out.println(s);
         }
@@ -157,22 +158,15 @@ public class Main {
                     String.format("%.2f", s.getAverageMarks()));
         }
     }
-    
+
     public static void saveStudents() {
 
         try {
-            ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("students.dat"));
+            ObjectOutputStream out = new ObjectOutputStream(
+                    new FileOutputStream("students.dat"));
 
             out.writeObject(allStudent);
             out.close();
-
-            PrintWriter writer = new PrintWriter("students.dat");
-
-            for (Student s : allStudent) {
-                writer.println(s);
-            }
-
-            writer.close();
 
             System.out.println("Data saved!");
 
@@ -184,7 +178,8 @@ public class Main {
     public static void loadStudents() {
 
         try {
-            ObjectInputStream in = new ObjectInputStream(new FileInputStream("students.dat"));
+            ObjectInputStream in = new ObjectInputStream(
+                    new FileInputStream("students.dat"));
 
             allStudent = (List<Student>) in.readObject();
             in.close();
